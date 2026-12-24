@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Server tests
+        run: |
+          npm --prefix server install
+          npm --prefix server test
+      - name: Client tests and build
+        run: |
+          npm --prefix client install
+          npm --prefix client test
+          npm --prefix client run build

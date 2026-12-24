@@ -1,0 +1,38 @@
+Smart Campus Manager - Version 5 (poora source code, professional review ke baad)
+
+PEHLE YE SAMJHEIN
+Zip download karne se aap ka project khud nahi badalta. Is ki files apne project mein copy karni parti hain.
+Is zip mein pichle SAARE updates (print options, CSV import, photos, forgot password wagaira) shamil hain,
+is liye aap ko purane update zips alag se lagane ki zaroorat nahi.
+
+KAISE LAGAYEIN
+1. Zip par right-click > Extract All.
+2. Extract hue folder ke andar ye teen cheezein hain: "client", "server" aur baqi files (README.md, render.yaml wagaira).
+3. Un sab ko copy karein aur apne project ke us folder mein paste karein jis ke ANDAR pehle se "client" aur "server" hain
+   (jaise ...\campus-track-full\campus-track-full). "client" folder ke andar paste NA karein.
+4. Windows poochey to "Replace the files in the destination" chunein.
+   (Aap ki .env aur node_modules safe rahengi, kyunke zip mein hain hi nahi.)
+5. Terminal mein:
+      cd server
+      npm install
+   (ye ek bar karna hai.)
+6. Backend aur frontend dobara chalayein (do alag terminals):
+      cd server  &&  npm run dev
+      cd client  &&  npm run dev
+7. Browser mein Ctrl + F5.
+
+TASDEEQ KE LIYE (30 second)
+- Timetable > Weekly View > class chunein: "Print timetable" button nazar aana chahiye.
+- Students ya kisi bhi list ke neeche "Showing 1-25 of ..." aur Previous/Next nazar aane chahiye.
+Agar ye nazar na aayein to files sahi folder mein nahi gayin.
+
+NAYA KYA HAI (is version mein)
+- Lists mein pagination (25/50/100/200 per page): ab 200 se zyada records bhi nazar aate hain
+- Ek hi bar mein halka load: pages zaroorat par load hote hain (pehli load 718 KB se 214 KB)
+- Password kam az kam 8 characters
+- Production mein kamzor JWT_SECRET par server start hi nahi hota
+- Proxy ke peeche (Render) sahi kaam karne ki setting
+- Koi bhi UI crash ho to blank page ki jagah "Something went wrong" + Reload button
+- LinkedIn/WhatsApp par link share karne par title aur tasveer ka preview (og-image.png)
+- render.yaml (Render par one-click deploy), DEPLOYMENT.md (poora guide), GitHub Actions CI (tests + build)
+- Timetable ka Print button hamesha nazar aata hai
